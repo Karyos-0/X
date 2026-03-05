@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة من الأمير | ثانوية عامة 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dim: #7a5f2a;
+    --dark: #0a0a0f;
+    --dark-mid: #111118;
+    --dark-card: #16161f;
+    --white: #f5f0e8;
+    --cream: #e8dfc8;
+    --red-accent: #8b1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated star field */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: twinkle var(--duration, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: var(--max-opacity, 0.8); transform: scale(1); }
+  }
+
+  /* Radial glow behind card */
+  .glow-bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Main wrapper */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1rem;
+    width: 100%;
+    max-width: 760px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--dark-card);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 4px;
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.08),
+      0 20px 60px rgba(0,0,0,0.8),
+      inset 0 1px 0 rgba(201,168,76,0.15);
+    animation: cardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    opacity: 0.4;
+  }
+  .corner-tl { top: 12px; right: 12px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .corner-tr { top: 12px; left: 12px;  border-top: 2px solid var(--gold); border-left:  2px solid var(--gold); }
+  .corner-bl { bottom: 12px; right: 12px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .corner-br { bottom: 12px; left: 12px;  border-bottom: 2px solid var(--gold); border-left:  2px solid var(--gold); }
+
+  /* Subtle inner glow gradient */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 300px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Divider line with diamond */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--gold-dim), transparent);
+  }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Header badge */
+  .badge {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+  .badge-inner {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.35rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* Crown / crown icon */
+  .crown {
+    text-align: center;
+    font-size: 2.5rem;
+    line-height: 1;
+    margin: 0.8rem 0 0.5rem;
+    animation: fadeUp 0.8s 0.4s both;
+    filter: drop-shadow(0 0 12px rgba(201,168,76,0.6));
+  }
+
+  /* Title */
+  .title {
+    font-family: 'Amiri', serif;
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.5;
+    animation: fadeUp 0.8s 0.5s both;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.3);
+  }
+
+  .title .highlight {
+    color: var(--white);
+  }
+
+  /* Greeting */
+  .greeting {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.8s 0.7s both;
+  }
+
+  /* Message body */
+  .message-block {
+    animation: fadeUp 0.8s 0.8s both;
+  }
+
+  .message-para {
+    font-size: 1.02rem;
+    line-height: 2;
+    color: rgba(245,240,232,0.85);
+    margin-bottom: 1.1rem;
+    font-weight: 400;
+  }
+
+  /* Pull quote - warning */
+  .quote-warning {
+    background: rgba(139,26,26,0.15);
+    border-right: 3px solid var(--red-accent);
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+    margin: 1.4rem 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    color: #e8c0c0;
+    line-height: 1.9;
+    animation: fadeUp 0.8s 0.9s both;
+  }
+
+  /* Pull quote - gold */
+  .quote-gold {
+    background: rgba(201,168,76,0.07);
+    border-right: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+    margin: 1.4rem 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    line-height: 1.9;
+    animation: fadeUp 0.8s 1s both;
+  }
+
+  /* Dua / closing prayer */
+  .dua {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    line-height: 2;
+    margin: 0.5rem 0 1.5rem;
+    animation: fadeUp 0.8s 1.1s both;
+  }
+
+  /* Signature */
+  .signature {
+    text-align: center;
+    animation: fadeUp 0.8s 1.2s both;
+  }
+
+  .sig-line-top {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .sig-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .sig-title {
+    font-size: 0.82rem;
+    color: rgba(201,168,76,0.6);
+    margin-top: 0.25rem;
+    letter-spacing: 1px;
+  }
+
+  /* Footer stamp */
+  .stamp {
+    position: absolute;
+    bottom: 1.8rem;
+    left: 2.5rem;
+    width: 64px; height: 64px;
+    border: 2px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    text-align: center;
+    color: rgba(201,168,76,0.35);
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 1.3s both;
+  }
+
+  /* You can do it! floating badge */
+  .you-can {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.5;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    animation: fadeUp 1s 1.4s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pulse ring behind crown */
+  .pulse-ring {
+    position: absolute;
+    top: 80px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    animation: pulseRing 3s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulseRing {
+    0%   { transform: translateX(-50%) scale(0.8); opacity: 0.5; }
+    100% { transform: translateX(-50%) scale(2.5); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card { padding: 2.5rem 1.5rem; }
+    .stamp, .you-can { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+<div class="glow-bg"></div>
+
+<div class="wrapper">
+  <div class="card">
+    <!-- Ornaments -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="pulse-ring"></div>
+    <div class="you-can">أنت قدها</div>
+
+    <!-- Badge -->
+    <div class="badge">
+      <span class="badge-inner">ثانوية عامة · دفعة 2026</span>
+    </div>
+
+    <!-- Crown -->
+    <div class="crown">♛</div>
+
+    <!-- Title -->
+    <div class="title">
+      رسالة إلى <span class="highlight">الأبطال</span>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Greeting -->
+    <div class="greeting">عامل إيه يا بطل؟ 💪</div>
+
+    <!-- Message -->
+    <div class="message-block">
+      <p class="message-para">
+        خلاص زهقت من ثانوية عامة؟ نفسك السنة دي تخلص؟
+        متقلقش — <strong style="color:var(--gold-light)">هتخلص وهتعدي</strong>،
+        بس اطلع منها كسبان. على الأقل عشان أبوك وأمك.
+        هات آخرك… صدقني فرحة أهلك تستاهل كل التعب.
+      </p>
+
+      <p class="message-para">
+        الدنيا لسه مفاتتش ولا عدت،
+        طول ما انت لسه موجود لسه فيه أمل —
+        تتعلم حاجة جديدة، تستفيد، تكون أحسن نسخة منك في اللجنة.
+      </p>
+    </div>
+
+    <!-- Warning quote -->
+    <div class="quote-warning">
+      ⚠️ &nbsp; نصيحة من القلب: &nbsp;<strong>ابعد عن الغش.</strong><br>
+      مش بقولك بس عشان الدين — بقولك عشانك <em>انت</em>.<br>
+      كل جنيه داخل جيبك من كلية وصلتها بطريق غلط
+      بيتحسب عليك قرش حرام. الدنيا أهون من كده بكتير.
+    </div>
+
+    <!-- Gold quote -->
+    <div class="quote-gold">
+      ✦ &nbsp; خد حقك بما يرضي الله،
+      حياتك مش هتقف لو جبت مجموع وحش —
+      لكنها مش هتبقى عيشة لو وصلت لمكان انت في قرارة نفسك
+      عارف إنك ما تستاهلوش.
+    </div>
+
+    <!-- Dua -->
+    <div class="dua">
+      ربنا يعينك ويثبتك ويقويك 🤲<br>
+      <span style="font-size:0.95rem; color:rgba(201,168,76,0.7);">متنساش — <strong>أنت قدها!</strong></span>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Signature -->
+    <div class="signature">
+      <div class="sig-line-top">إهداء من</div>
+      <div class="sig-name">أ / أحمد ناجي</div>
+      <div class="sig-title">الأمير &nbsp;·&nbsp; ثانوية عامة دفعة 2025</div>
+    </div>
+
+    <!-- Stamp -->
+    <div class="stamp">
+      2025<br>دفعة<br>النجاح
+    </div>
+  </div>
+</div>
+
+<script>
+  // Generate stars
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --duration: ${2 + Math.random() * 4}s;
+      --max-opacity: ${0.3 + Math.random() * 0.7};
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(star);
+  }
+</script>
+</body>
+  </html>
+  
